@@ -54,7 +54,12 @@ class MWOAuthException extends OAuthException implements INormalizedException, I
 	 * @inheritDoc
 	 */
 	public function getMessageObject() {
-		return new Message( $this->msg, array_values( $this->params ) );
+		// The values can come from the request. Do not parse them as wikitext.
+		$params = array_map(
+			static fn ( $value ) => is_string( $value ) ? Message::plaintextParam( $value ) : $value,
+			array_values( $this->params )
+		);
+		return new Message( $this->msg, $params );
 	}
 
 }
