@@ -151,7 +151,9 @@ class SessionProvider
 			}
 		} catch ( Exception $ex ) {
 			$this->logger->info( 'Bad OAuth request from {ip}', $logData + [ 'exception' => $ex ] );
-			return $this->makeException( 'mwoauth-invalid-authorization', $ex->getMessage() );
+			// The exception text can contain values from the request. Do not parse it as wikitext.
+			return $this->makeException( 'mwoauth-invalid-authorization',
+				Message::plaintextParam( $ex->getMessage() ) );
 		}
 
 		$logData['user'] = Utils::getCentralUserNameFromId( $access->getUserId(), 'raw' );
@@ -199,7 +201,7 @@ class SessionProvider
 				'OAuth request for consumer {consumer} not approved by user {user}', $logData
 			);
 			return $this->makeException( 'mwoauth-invalid-authorization-not-approved',
-				$consumer->getName() );
+				Message::plaintextParam( $consumer->getName() ) );
 		} elseif ( $consumer->getWiki() !== '*' && $consumer->getWiki() !== $wiki ) {
 			$this->logger->debug( 'OAuth request for consumer {consumer} to incorrect wiki', $logData );
 			return $this->makeException( 'mwoauth-invalid-authorization-wrong-wiki', $wiki );
