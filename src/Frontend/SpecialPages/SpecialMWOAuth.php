@@ -378,7 +378,8 @@ class SpecialMWOAuth extends UnlistedSpecialPage {
 			$this->logger->warning( __METHOD__ . ": Exception " . $exception->getMessage(),
 				[ 'exception' => $exception ] );
 			$this->showError(
-				$this->msg( 'mwoauth-oauth-exception', $exception->getMessage() ),
+				// The exception text can contain values from the request. Do not parse it as wikitext.
+				$this->msg( 'mwoauth-oauth-exception', Message::plaintextParam( $exception->getMessage() ) ),
 				$format
 			);
 		}
