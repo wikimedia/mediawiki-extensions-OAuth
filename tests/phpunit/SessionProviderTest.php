@@ -12,6 +12,8 @@ namespace MediaWiki\Extension\OAuth\Tests;
 
 use DateInterval;
 use DateTimeImmutable;
+use MediaWiki\Api\ApiMain;
+use MediaWiki\Api\ApiUsageException;
 use MediaWiki\Config\HashConfig;
 use MediaWiki\Config\MultiConfig;
 use MediaWiki\Context\RequestContext;
@@ -32,11 +34,19 @@ use MediaWiki\Extension\OAuth\Lib\OAuthUtil;
 use MediaWiki\Extension\OAuth\OAuthConfigNames;
 use MediaWiki\Extension\OAuth\OAuthServices;
 use MediaWiki\Extension\OAuth\SessionProvider;
+use MediaWiki\HookContainer\HookContainer;
+use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Message\Message;
 use MediaWiki\RecentChanges\RecentChange;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Request\WebRequest;
+use MediaWiki\Rest\Handler;
+use MediaWiki\Rest\Hook\HookRunner as RestHookRunner;
+use MediaWiki\Rest\LocalizedHttpException;
+use MediaWiki\Rest\Module\Module;
+use MediaWiki\Rest\RequestData;
 use MediaWiki\Session\CookieSessionProvider;
 use MediaWiki\Session\Session;
 use MediaWiki\Session\SessionInfo;
@@ -60,6 +70,7 @@ use TestLogger;
 use Wikimedia\LightweightObjectStore\ExpirationAwareness;
 use Wikimedia\Rdbms\IDBAccessObject;
 use Wikimedia\ScopedCallback;
+use Wikimedia\TestingAccessWrapper;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
 
 /**
@@ -927,6 +938,62 @@ class SessionProviderTest extends MediaWikiIntegrationTestCase {
 			$this->logger->getBuffer()
 		);
 		$this->logger->clearBuffer();
+	}
+
+	/**
+	 * Make the wiki private, create a page, and send an OAuth header with a
+	 * template call for that page in oauth_version. The session provider
+	 * fails the request in hooks that run before the read check.
+	 */
+	private function provideSessionInfoForTemplateCallInVersion(): HookContainer {
+		$this->setGroupPermissions( '*', 'read', false );
+		$this->overrideConfigValue( MainConfigNames::WhitelistRead, [] );
+		$this->editPage( 'Private page', 'PRIVATE-PAGE-MARKER' );
+
+		$request = new FauxRequest();
+		$request->setRequestURL( '/w/api.php' );
+		$request->setHeader( 'Authorization', 'OAuth oauth_version="{{:Private page}}"' );
+		// OAuth reads the header fields from the main request
+		RequestContext::getMain()->setRequest( $request );
+
+		$provider = $this->getProvider();
+		$this->assertNotNull( $provider->provideSessionInfo( $request ) );
+		return TestingAccessWrapper::newFromObject( $provider )->hookContainer;
+	}
+
+	public function testInvalidVersionIsNotParsedInApiError() {
+		$hookContainer = $this->provideSessionInfoForTemplateCallInVersion();
+
+		$context = new RequestContext();
+		$context->setRequest( new FauxRequest( [ 'action' => 'query' ] ) );
+		$main = new ApiMain( $context, true );
+		try {
+			( new HookRunner( $hookContainer ) )->onApiBeforeMain( $main );
+			$this->fail( 'Expected ApiUsageException' );
+		} catch ( ApiUsageException $e ) {
+			$text = Message::newFromSpecifier( $e->getStatusValue()->getMessages()[0] )
+				->inLanguage( 'en' )->text();
+		}
+		$this->assertStringContainsString( "OAuth version '{{:Private page}}' not supported", $text );
+		$this->assertStringNotContainsString( 'PRIVATE-PAGE-MARKER', $text );
+	}
+
+	public function testInvalidVersionIsNotParsedInRestError() {
+		$hookContainer = $this->provideSessionInfoForTemplateCallInVersion();
+
+		$error = null;
+		( new RestHookRunner( $hookContainer ) )->onRestCheckCanExecute(
+			$this->createMock( Module::class ),
+			$this->createMock( Handler::class ),
+			'/v1/page/Main_Page',
+			new RequestData(),
+			$error
+		);
+		$this->assertInstanceOf( LocalizedHttpException::class, $error );
+		$text = $this->getServiceContainer()->getMessageFormatterFactory()
+			->getTextFormatter( 'en' )->format( $error->getMessageValue() );
+		$this->assertStringContainsString( "OAuth version '{{:Private page}}' not supported", $text );
+		$this->assertStringNotContainsString( 'PRIVATE-PAGE-MARKER', $text );
 	}
 
 	private function &mockCentralIdLookup(): array {

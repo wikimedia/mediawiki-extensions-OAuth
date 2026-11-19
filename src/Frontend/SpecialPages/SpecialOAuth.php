@@ -347,7 +347,7 @@ class SpecialOAuth extends UnlistedSpecialPage {
 					} elseif ( !$consumer->isUsableBy( $userEntity ) ) {
 						throw new MWOAuthException(
 							MessageValue::new( 'mwoauth-invalid-authorization-not-approved' )
-								->params( $consumer->getName() ),
+								->plaintextParams( $consumer->getName() ),
 							[ 'user_name' => $localUser->getName() ] + $consumer->getLogContext()
 						);
 					}
@@ -418,8 +418,9 @@ class SpecialOAuth extends UnlistedSpecialPage {
 			if ( $exception instanceof ILocalizedException ) {
 				$this->showError( $this->msg( $exception->getMessageObject() ), $format );
 			} else {
+				// The exception text can contain values from the request. Do not parse it as wikitext.
 				$this->showError(
-					$this->msg( 'mwoauth-oauth-exception', $exception->getMessage() ),
+					$this->msg( 'mwoauth-oauth-exception', Message::plaintextParam( $exception->getMessage() ) ),
 					$format
 				);
 			}
