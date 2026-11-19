@@ -2,14 +2,17 @@
 
 namespace MediaWiki\Extension\OAuth\Tests\Integration\Frontend;
 
+use MediaWiki\Context\RequestContext;
 use MediaWiki\Extension\CheckUser\Services\CheckUserInsert;
 use MediaWiki\Extension\OAuth\Control\ConsumerAccessControl;
 use MediaWiki\Extension\OAuth\Frontend\SpecialPages\SpecialOAuth;
+use MediaWiki\Extension\OAuth\Tests\ConsumerFixtureTrait;
 use MediaWiki\Logging\LogEntryBase;
 use MediaWiki\RecentChanges\RecentChange;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
+use MediaWiki\WikiMap\WikiMap;
 use MediaWikiIntegrationTestCase;
 use Wikimedia\TestingAccessWrapper;
 
@@ -19,6 +22,7 @@ use Wikimedia\TestingAccessWrapper;
  * @group OAuth
  */
 class SpecialOAuthTest extends MediaWikiIntegrationTestCase {
+	use ConsumerFixtureTrait;
 
 	private const CONSUMER_NAME = 'Test OAuth app';
 	private const CONSUMER_KEY = 'abcdef0123456789abcdef0123456789';
@@ -162,5 +166,46 @@ class SpecialOAuthTest extends MediaWikiIntegrationTestCase {
 			'bot login logging disabled' => [ true, true, false, 0 ],
 			'bot login logging enabled' => [ true, true, true, 1 ],
 		];
+	}
+
+	/**
+	 * Run a subpage of Special:OAuth with an OAuth header, and return the HTML of the error.
+	 */
+	private function getErrorHtml( string $authorizationHeader, string $subpage = 'initiate' ): string {
+		$specialPage = $this->newSpecialPage( null, false );
+		$request = new FauxRequest( [ 'format' => 'html' ] );
+		$request->setRequestURL( "/w/index.php?title=Special:OAuth/$subpage" );
+		$request->setHeader( 'Authorization', $authorizationHeader );
+		// OAuth reads the header fields from the main request
+		RequestContext::getMain()->setRequest( $request );
+		$specialPage->getContext()->setRequest( $request );
+
+		$specialPage->execute( $subpage );
+		return $specialPage->getOutput()->getHTML();
+	}
+
+	public function testInvalidVersionIsNotParsedInError(): void {
+		$this->editPage( 'OAuth test page', 'PAGE-TEXT-MARKER' );
+
+		$html = $this->getErrorHtml( 'OAuth oauth_version="{{:OAuth test page}}"' );
+		$this->assertStringContainsString( '{{:OAuth test page}}', $html );
+		$this->assertStringNotContainsString( 'PAGE-TEXT-MARKER', $html );
+	}
+
+	public function testConsumerNameIsNotParsedInError(): void {
+		$this->overrideConfigValues( [
+			'MWOAuthCentralWiki' => WikiMap::getCurrentWikiId(),
+			'MWOAuthSharedUserSource' => 'local',
+		] );
+		$this->editPage( 'OAuth test page', 'PAGE-TEXT-MARKER' );
+		$consumer = $this->createConsumer(
+			$this->getTestUser()->getUserIdentity(), '{{:OAuth test page}}', true
+		);
+
+		$html = $this->getErrorHtml(
+			'OAuth oauth_consumer_key="' . $consumer->getConsumerKey() . '"'
+		);
+		$this->assertStringContainsString( '{{:OAuth test page}}', $html );
+		$this->assertStringNotContainsString( 'PAGE-TEXT-MARKER', $html );
 	}
 }

@@ -40,7 +40,8 @@ class MWOAuthServer extends OAuthServer {
 		if ( $consumer->getOwnerOnly() ) {
 			throw new MWOAuthException(
 				MessageValue::new( 'mwoauthserver-consumer-owner-only' )
-					->params( $consumer->getName(), SpecialPage::getTitleFor(
+					->plaintextParams( $consumer->getName() )
+					->params( SpecialPage::getTitleFor(
 						'OAuthConsumerRegistration', 'update/' . $consumer->getConsumerKey()
 					)->getPrefixedText() )
 					->rawParams( Utils::getErrorLink( 'E010' ) ),
@@ -244,7 +245,8 @@ class MWOAuthServer extends OAuthServer {
 		if ( $consumer->getOwnerOnly() ) {
 			throw new MWOAuthException(
 				MessageValue::new( 'mwoauthserver-consumer-owner-only' )
-					->params( $consumer->getName(), SpecialPage::getTitleFor(
+					->plaintextParams( $consumer->getName() )
+					->params( SpecialPage::getTitleFor(
 						'OAuthConsumerRegistration', 'update/' . $consumer->getConsumerKey()
 					)->getPrefixedText() )
 					->rawParams( Utils::getErrorLink( 'E010' ) ),
