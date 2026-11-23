@@ -27,6 +27,7 @@ CREATE TABLE /*_*/oauth_registered_consumer (
   oarc_oauth_version TINYINT DEFAULT 1 NOT NULL,
   oarc_oauth2_allowed_grants BLOB DEFAULT NULL,
   oarc_oauth2_is_confidential TINYINT DEFAULT 1 NOT NULL,
+  oarc_metadata BLOB DEFAULT NULL,
   UNIQUE INDEX oarc_consumer_key (oarc_consumer_key),
   UNIQUE INDEX oarc_name_version_user (
     oarc_name, oarc_user_id, oarc_version

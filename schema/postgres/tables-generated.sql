@@ -27,6 +27,7 @@ CREATE TABLE oauth_registered_consumer (
   oarc_oauth_version SMALLINT DEFAULT 1 NOT NULL,
   oarc_oauth2_allowed_grants TEXT DEFAULT NULL,
   oarc_oauth2_is_confidential SMALLINT DEFAULT 1 NOT NULL,
+  oarc_metadata TEXT DEFAULT NULL,
   PRIMARY KEY (oarc_id)
 );
 

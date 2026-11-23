@@ -20,7 +20,8 @@ CREATE TABLE /*_*/oauth_registered_consumer (
   oarc_deleted SMALLINT UNSIGNED DEFAULT 0 NOT NULL,
   oarc_oauth_version SMALLINT DEFAULT 1 NOT NULL,
   oarc_oauth2_allowed_grants BLOB DEFAULT NULL,
-  oarc_oauth2_is_confidential SMALLINT DEFAULT 1 NOT NULL
+  oarc_oauth2_is_confidential SMALLINT DEFAULT 1 NOT NULL,
+  oarc_metadata BLOB DEFAULT NULL
 );
 
 CREATE UNIQUE INDEX oarc_consumer_key ON /*_*/oauth_registered_consumer (oarc_consumer_key);

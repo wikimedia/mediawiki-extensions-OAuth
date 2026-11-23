@@ -146,6 +146,12 @@
 				"comment": "OAuth2 flag indicating if consumer can be trusted with keeping secrets",
 				"type": "mwtinyint",
 				"options": { "notnull": true, "default": 1 }
+			},
+			{
+				"name": "oarc_metadata",
+				"comment": "JSON object with additional information about the consumer. NULL means an empty object.",
+				"type": "blob",
+				"options": { "notnull": false, "length": 65530 }
 			}
 		],
 		"indexes": [

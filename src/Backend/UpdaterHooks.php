@@ -24,6 +24,16 @@ class UpdaterHooks implements LoadExtensionSchemaUpdatesHook {
 			true
 		] );
 
+		// 1.48
+		$updater->addExtensionUpdateOnVirtualDomain( [
+			'virtual-oauth',
+			'addField',
+			'oauth_registered_consumer',
+			'oarc_metadata',
+			$this->getPath( 'patch-oauth_registered_consumer-oarc_metadata.sql', $dbType ),
+			true
+		] );
+
 		return true;
 	}
 
