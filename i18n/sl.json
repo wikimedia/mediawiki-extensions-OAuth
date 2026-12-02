@@ -87,6 +87,7 @@
 	"mwoauthconsumerregistration-propose-legend": "Nova porabniška aplikacija OAuth",
 	"mwoauthconsumerregistration-update-legend": "Posodobitev porabniške aplikacije OAuth",
 	"mwoauthconsumerregistration-propose-submit": "Predlagaj porabnika",
+	"mwoauthconsumerregistration-create-submit": "Ustvari porabnika",
 	"mwoauthconsumerregistration-update-submit": "Posodobi porabnika",
 	"mwoauthconsumerregistration-none": "Ne nadzirate nobenih porabnikov OAuth.",
 	"mwoauthconsumerregistration-name": "Porabnik",
