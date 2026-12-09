@@ -367,7 +367,7 @@
 	"mwoauth-oauth2-granttype-auth-code": "كود التحقق",
 	"mwoauth-oauth2-granttype-refresh-token": "تحديث الرمز",
 	"mwoauth-oauth2-granttype-client-credentials": "شهادات العميل",
-	"mwoauth-oauth2-flow": "مسار OAuth 2:",
+	"mwoauth-oauth2-flow": "نوع الطلب:",
 	"mwoauth-oauth2-flow-auth-code": "رمز التفويض",
 	"mwoauth-oauth2-flow-client-credentials": "بيانات اعتماد العميل",
 	"mwoauth-oauth2-flow-filter": "مسار OAuth 2:",
