@@ -169,6 +169,7 @@ class SpecialMWOAuthConsumerRegistrationTest extends MediaWikiIntegrationTestCas
 			],
 		];
 		$conf->suffixes = [ 'wiki' ];
+		$conf->wikis = [ 'enwiki' ];
 		$this->setMwGlobals( 'wgConf', $conf );
 		$this->overrideConfigValues( [
 			MainConfigNames::LocalDatabases => [ 'enwiki' ],
