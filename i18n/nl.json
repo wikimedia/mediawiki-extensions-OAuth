@@ -375,7 +375,7 @@
 	"mwoauth-oauth2-granttype-auth-code": "Autorisatiecode",
 	"mwoauth-oauth2-granttype-refresh-token": "Token vernieuwen",
 	"mwoauth-oauth2-granttype-client-credentials": "Aanmeldgegevens klant",
-	"mwoauth-oauth2-flow": "OAuth 2-procedure:",
+	"mwoauth-oauth2-flow": "Soort toepassing:",
 	"mwoauth-oauth2-flow-auth-code": "Autorisatiecode",
 	"mwoauth-oauth2-flow-client-credentials": "Cliëntgegevens",
 	"mwoauth-oauth2-flow-filter": "OAuth 2-procedure:",
