@@ -195,7 +195,7 @@ class SpecialOAuthConsumerRegistration extends SpecialPage {
 					$this->getOutput()->addWikiMsg( 'mwoauth-invalid-consumer-key' );
 					break;
 				} elseif ( $cmrAc->getDAO()->isConfigurationBased() ) {
-					$this->getOutput()->addWikiMsg( 'mwoauthconsumerregistration-error-configbased' );
+					$this->getOutput()->addWikiMsg( 'mwoauthconsumerregistration-error-configuration-based' );
 					break;
 				}
 				$oldSecretKey = $cmrAc->getDAO()->getSecretKey();
