@@ -311,26 +311,6 @@ abstract class Consumer extends MWOAuthDAO {
 	}
 
 	/**
-	 * @return string[]
-	 */
-	public static function newGrants() {
-		return [];
-	}
-
-	/**
-	 * @return int[]
-	 */
-	public static function getAllStages() {
-		return [
-			self::STAGE_PROPOSED,
-			self::STAGE_REJECTED,
-			self::STAGE_EXPIRED,
-			self::STAGE_APPROVED,
-			self::STAGE_DISABLED,
-		];
-	}
-
-	/**
 	 * Internal ID (DB primary key).
 	 */
 	public function getId(): int {
