@@ -10,7 +10,6 @@
 	"mwoauth-prefs-managegrantslink": "$1 {{PLURAL:$1|ዝተኣሳሰረ መተግበሪ|ዝተኣሳሰሩ መተግበሪታት|0=ዝተኣሳሰሩ መተግበሪታት}} ኣመሓድር",
 	"mwoauth-consumer-name": "ስም መተግበሪ፦",
 	"mwoauth-consumer-user": "ሓታሚ፦",
-	"mwoauthconsumerregistration-user": "ሓታሚ",
 	"mwoauthconsumerregistration-description": "መግለጺ",
 	"mwoauthconsumerregistration-manage": "ኣመሓድር",
 	"mwoauthmanageconsumers-user": "ሓታሚ",
@@ -20,6 +19,5 @@
 	"oauthmanagemygrants": "ዝተኣሳሰሩ መተግበሪታት ኣመሓድር",
 	"mwoauthmanagemygrants-showlist": "ዝርዝር ዝተኣሳሰሩ መተግበሪታት",
 	"mwoauthmanagemygrants-user": "ሓታሚ፦",
-	"mwoauthmanagemygrants-description": "መግለጺ",
 	"mwoauthmanagemygrants-confirm-legend": "ዝተኣሳሰረ መተግበሪ ኣመሓድር"
 }

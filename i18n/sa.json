@@ -10,7 +10,6 @@
 	"mwoauth-consumer-stage-disabled": "निष्क्रियः",
 	"mwoauthconsumerregistration-navigation": "सञ्चरणम् :",
 	"mwoauthconsumerregistration-main": "मुख्यम्",
-	"mwoauthconsumerregistration-user": "प्रकाशकः",
 	"mwoauthconsumerregistration-description": "वर्णनम्",
 	"mwoauthconsumerregistration-stage": "स्थितिः",
 	"mwoauthmanageconsumers-main": "मुख्यम्",
@@ -28,6 +27,5 @@
 	"mwoauthlistconsumers-status-rejected": "तिरस्कृतम्",
 	"mwoauthmanagemygrants-navigation": "सञ्चरणम् :",
 	"mwoauthmanagemygrants-user": "प्रकाशकः",
-	"mwoauthmanagemygrants-description": "वर्णनम्",
 	"mwoauth-form-button-cancel": "निरस्यताम्"
 }

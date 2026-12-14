@@ -24,7 +24,6 @@
 	"mwoauth-oauth2-error-create-at-no-user-approval": "Kan nie toegangstoken skep nie,die gebruiker het nie die toegangtoken uitgereik nie",
 	"mwoauth-oauth2-error-user-approval-deny": "Gebruiker het die versoek van die kliëntaansoek afgekeur",
 	"mwoauth-oauth-unsupported-version": "Hierdie eindpunt is nie toegelaat vir OAuth weergawe $1",
-	"mwoauth-oauth2-error-unauthorized-scope": "Omvang \"$1\" is nie toegelaat vir hierdie toepassing nie",
 	"mwoauth-oauth2-error-owner-only-invalid-grant": "\nKliënte slegs deur eienaars moet toegelaat word om kliënt_bewyse te gebruik",
 	"mwoauth-oauth2-unable-to-retrieve-access-token": "Kon nie toegangstoken kry nie: $1",
 	"mwoauth-oauth2-error-server-error": "Die magtingingsbediener het 'n onverwagte voorwaarde ondervind wat verhoed het dat hy aan die versoek voldoen.",
