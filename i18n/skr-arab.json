@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"mwoauth-consumer-allwikis": "سارے منصوبے",
@@ -9,7 +10,14 @@
 	"mwoauth-consumer-stage-expired": "مُک ڳیا",
 	"mwoauth-consumer-stage-approved": "منظور تھی ڳیا",
 	"mwoauth-consumer-stage-disabled": "غیر فعال",
+	"mwoauthmanageconsumers-search-name": "ایں ناں آلے صارف",
+	"mwoauthmanageconsumers-search-publisher": "ایں ورتکار دے صارف",
 	"mwoauthlistconsumers-oauth2-is-confidential": "کلائنٹ خفیہ ہے",
+	"echo-category-title-oauth-owner": "OAuth ترقی",
+	"echo-category-title-oauth-admin": "OAuth منتظم",
 	"mwoauth-oauth2-flow": "ایپ قسم:",
-	"mwoauth-oauth2-flow-filter-any": "کوئی وی"
+	"mwoauth-oauth2-flow-filter-any": "کوئی وی",
+	"mwoauth-oauth2-error-create-at-no-user-approval": "رسائی ٹوکن کائنی بݨ سڳدا، ورتکار ایں رسائی ٹوکن دے جاری کرݨ دی منظوری کائنی ݙتی",
+	"mwoauth-oauth2-error-user-approval-deny": "ورتکار کلائنٹ ایپلیکیشن دی درخواست رد کر ݙتی ہے",
+	"mwoauth-consumer-user-mismatch": "تُساں اوہناں کلائنٹاں تے عمل کائنی کر سڳدے جیہڑے تہاݙے کائنی"
 }
