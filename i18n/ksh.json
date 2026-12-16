@@ -27,7 +27,6 @@
 	"mwoauth-consumer-stage-approved": "johdjeheiße",
 	"mwoauth-consumer-stage-disabled": "ußjeschalldt",
 	"mwoauth-consumer-stage-suppressed": "onerdrök",
-	"mwoauthconsumerregistration-user": "Der Verlaach",
 	"mwoauthconsumerregistration-description": "Beschrieve als",
 	"mwoauthconsumerregistration-email": "De <i lang=\"en\" xml:lang=\"en\" dir=\"ltr\" title=\"„de eläktrohnesche Poß“\">e-mail</i>-Adräß för der Kunkat",
 	"mwoauthconsumerregistration-stage": "Zohschtand",
@@ -75,7 +74,6 @@
 	"mwoauth-form-description-onewiki-nogrants": "Tach $1,\n\nÖm Dinge Opdraacht fähdesch ze maache, moß '''$2''' en Älaupneß han, op Dahte op ''$4'' en Dingem Nahme zohzejriefe. Et weed nix verändert onger Dingem Nahme.",
 	"mwoauth-form-button-approve": "Zohlohße",
 	"mwoauth-form-button-cancel": "Ophühre",
-	"mwoauth-grants-heading": "De jewönschte Rääschte:",
 	"right-mwoauthviewprivate": "Prevahte Dahte vum <i lang=\"en\" xml:lang=\"en\" dir=\"ltr\" title=\"an open standard for authorization\">OAuth</i> belohre",
 	"mwoauth-tag-reserved": "Makehronge met <code lang=\"en\" xml:lang=\"en\" dir=\"ltr\">OAuth CID:</code> am Aanfang sin för <i lang=\"en\" xml:lang=\"en\" dir=\"ltr\" title=\"an open standard for authorization\">OAuth</i> resärvehrt."
 }

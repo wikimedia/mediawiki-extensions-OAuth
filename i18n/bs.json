@@ -23,7 +23,6 @@
 	"mwoauthmanagemygrants-review": "upravljaj pristup",
 	"mwoauthmanagemygrants-grantaccept": "Dozvoljeno",
 	"mwoauthmanagemygrants-confirm-legend": "Upravljanje povezanom aplikacijom",
-	"mwoauthmanagemygrants-update": "Ažuriraj dozvole",
 	"mwoauthmanagemygrants-renounce": "Poništi pristup",
 	"mwoauthmanagemygrants-action": "Izmijeni status:",
 	"mwoauthmanagemygrants-basic-tooltip": "Zašto ne mogu promijeniti ovu dozvolu? Ova dozvola daje povezanoj aplikaciji osnovno dopuštenje koje joj je neophodno za ispravni rad. Ako ne želite da aplikacija ima ova prava, poništite joj prava pristupa.",
