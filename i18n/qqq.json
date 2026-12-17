@@ -216,7 +216,7 @@
 	"mwoauthmanagemygrants-confirm-legend": "Used as fieldset label",
 	"mwoauthmanagemygrants-update": "Used as label for the radio box.\n\nSee also:\n* {{msg-mw|Mwoauthmanagemygrants-action}}",
 	"mwoauthmanagemygrants-renounce": "Used as label for the radio box.\n\nSee also:\n* {{msg-mw|Mwoauthmanagemygrants-action}}",
-	"mwoauthmanagemygrants-action": "Used as label for the radio box group.\n\nFollowed by the following radio boxes:\n* {{msg-mw|Mwoauthmanagemygrants-update}}\n* {{msg-mw|Mwoauthmanagemygrants-renounce}}\n{{Identical|Change status}}",
+	"mwoauthmanagemygrants-action": "Used as label for the radio box group.\n\nFollowed by the following radio boxes:\n* {{msg-mw|Mwoauthmanagemygrants-renounce}}\n{{Identical|Change status}}",
 	"mwoauthmanagemygrants-confirm-submit": "Used as label for the Submit button",
 	"mwoauthmanagemygrants-success-update": "Message shown when grants for an OAuth consumer are updated by a user",
 	"mwoauthmanagemygrants-success-renounce": "Message shown when grants for an OAuth consumer are totally revoked",
