@@ -201,7 +201,7 @@
 	"mwoauthmanagemygrants-confirm-legend": "接続済みアプリケーションの管理",
 	"mwoauthmanagemygrants-renounce": "アクセス権を取り消す",
 	"mwoauthmanagemygrants-action": "状態の変更:",
-	"mwoauthmanagemygrants-success-renounce": "あなたのアカウントへのアプリケーションのアクセスは取り消されました。",
+	"mwoauthmanagemygrants-success-renounce": "アプリケーション '''$1''' は、あなたのアカウントへのアクセスを許可されなくなりました。このアプリケーションを再び使用する際に、再認証できます。",
 	"mwoauthmanagemygrants-basic-tooltip": "'''この権限の付与の変更ができない理由は？'''\n\nこの権限の付与では、あなたが接続するアプリケーションの正常な動作に必要な基礎的権限を与えます。それら権限を与えたくない場合には、あなた自身でこのアプリケーションのアクセス権を無効にしなければなりません。",
 	"mwoauthmanagemygrants-authonly-tooltip": "'''なぜこの権限群を更新できないのですか？'''\n\nこの接続されたアプリケーションにこの権限を与えたくない場合は、アプリケーションのアクセスを取り消す必要があります。",
 	"mwoauthmanagemygrants-editslink": "このアプリケーションによる{{GENDER:$1|あなたの}}編集",
